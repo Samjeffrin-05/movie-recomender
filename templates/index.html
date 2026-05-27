@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+    
+
+<head>
+    <title>AI Movie Recommendation</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎬 MR.RECOMENDER </h1>
+
+        <form method="POST">
+
+    <input 
+        type="text"
+        id="movieInput"
+        name="movie"
+        list="movieList"
+        placeholder="Search Movie..."
+        autocomplete="off"
+        required
+    >
+
+    <datalist id="movieList">
+
+        {% for movie in movies %}
+            <option value="{{ movie }}">
+        {% endfor %}
+
+    </datalist>
+
+    <button type="submit">Recommend</button>
+
+</form> 
+
+        <div class="movies-container">
+
+           {% for movie in recommendations %}
+
+    <div class="movie-card">
+
+        <img src="{{ posters[loop.index0] }}" width="200">
+
+        <div class="movie-title">
+            {{ movie }}
+        </div>
+
+    </div>
+
+{% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

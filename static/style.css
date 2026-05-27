@@ -1,0 +1,71 @@
+body{
+    background-color: #141414;
+    font-family: Arial;
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+.container{
+    width: 80%;
+    margin: auto;
+    text-align: center;
+    padding-top: 40px;
+}
+
+h1{
+    color: red;
+    font-size: 50px;
+    margin-bottom: 40px;
+}
+
+input{
+    width: 350px;
+    padding: 12px;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+}
+
+button{
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: red;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+button:hover{
+    background-color: darkred;
+}
+
+.movies-container{
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.movie-card{
+    background-color: #222;
+    width: 220px;
+    padding: 20px;
+    border-radius: 10px;
+    transition: 0.3s;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.5);
+}
+
+.movie-card:hover{
+    transform: scale(1.08);
+    background-color: #333;
+}
+
+.movie-title{
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+}
