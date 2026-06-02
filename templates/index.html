@@ -4,6 +4,8 @@
 
 <head>
     <title>AI Movie Recommendation</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     
@@ -11,34 +13,36 @@
 </head>
 
 <body>
+    {% if recommendations %}
+<h2 class="section-title">Recommended For You</h2>
+{% endif %}
 
     <div class="container">
 
-        <h1>🎬 MR.RECOMENDER </h1>
+        <h1 class="logo">🎬 MR.Recommender </h1>
+<p class="tagline">Discover your next favorite movie with AI</p>
 
-        <form method="POST">
+       <form method="POST" class="search-form">
 
-    <input 
+    <input
         type="text"
         id="movieInput"
         name="movie"
         list="movieList"
-        placeholder="Search Movie..."
+        placeholder="Search for a movie..."
         autocomplete="off"
         required
     >
 
     <datalist id="movieList">
-
         {% for movie in movies %}
             <option value="{{ movie }}">
         {% endfor %}
-
     </datalist>
 
-    <button type="submit">Recommend</button>
+    <button type="submit">🔍 Recommend</button>
 
-</form> 
+</form>
 
         <div class="movies-container">
 
