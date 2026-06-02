@@ -44,6 +44,8 @@ movies['tags'] = movies['tags'].apply(lambda x: " ".join(x))
 # Final dataframe
 new_df = movies[['id', 'title', 'tags']]
 
+new_df = new_df.head(1000)
+
 # Vectorization
 cv = CountVectorizer(max_features=5000, stop_words='english')
 vectors = cv.fit_transform(new_df['tags']).toarray()
